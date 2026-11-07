@@ -14,10 +14,11 @@
 > AI Assistant — [arena.ai agent](https://arena.ai/agent/)
 ## Ideas
 
-| Idea                          | Who         | Status      | Done?  |
-|-------------------------------|-------------|-------------|--------|
-| Mobile layout                 | ShapePlace | In progress | Partly |
-| Title & Main Menu improvement | EvgenPlay05 | Planned     | No     |
+| Idea                          | Who         | Status       | Done?  |
+|-------------------------------|-------------|--------------|--------|
+| Mobile layout                 | ShapePlace  | In progress  | Partly |
+| Title & Main Menu improvement | EvgenPlay05 | Planned      | No     |
+| Stat system and Stat menu     | `No info`   | not resolved | No     |
 ---
 
 ## Customization:
