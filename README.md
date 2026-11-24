@@ -14,6 +14,10 @@
 > AI Assistant — [arena.ai agent](https://arena.ai/agent/)
 ## Ideas
 
+Do you want to propose your idea?
+
+https://forms.gle/NeocHvbMtvisY4Hp6
+
 | Idea                          | Who         | Status       | Done?                     |
 |-------------------------------|-------------|--------------|---------------------------|
 | Mobile layout                 | ShapePlace  | In progress  | Partly (still needs work) |
