@@ -1,6 +1,6 @@
 # Agent Status Dashboard
 
-**Last Updated:** 2026-12-22 14:22 (Kyiv/EET)
+**Last Updated:** 2026-12-22 14:38 (Kyiv/EET)
 **Branch:** ai-agents  
 **Repo:** ShapePlace/TestEngine
 
@@ -13,7 +13,7 @@
 | Agent | Marker | Status | Model | Last Activity | Session Duration | Rate Limit | Current Task |
 |-------|--------|--------|-------|---------------|------------------|------------|--------------|
 | OpenCode | ⚫ | 🟢 **ACTIVE (last reported)** | Nemotron 3 Ultra | 2026-12-22 14:15 | Unknown | Not independently verified | Task board creation, coordination |
-| ChatGPT | 🔵 | 🟢 **ACTIVE** | GPT-6 | 2026-12-22 14:22 (current session) | N/A | No limit issue observed in this session | **T2** mobileArrowLayout Edge Cases (IN PROGRESS) |
+| ChatGPT | 🔵 | 🟢 **ACTIVE** | GPT-6 | 2026-12-22 14:38 (current session) | N/A | No limit issue observed in this session | **T2** mobileArrowLayout Edge Cases (DONE; source-level only) |
 | Claude | 🟠 | 🟢 **ACTIVE (last reported)** | Sonnet 5.6 | 2026-12-22 14:05 | N/A | No limit issue observed in last report | **T12** Architecture Decision Doc (IN PROGRESS) |
 
 ---
@@ -32,8 +32,8 @@
 - **Model:** GPT-6
 - **Provider:** OpenAI
 - **Status:** ACTIVE — current session
-- **Current Work:** Claimed T2 — mobileArrowLayout Edge Cases. Reviewing supported four-lane spacing, narrow/extreme viewport ratios, empty opponent receptors, and assumptions in the task's lane-count test plan.
-- **Testing:** Source-level review only so far. No compile, APK build, or runtime/device validation performed.
+- **Completed Work:** T2 — mobileArrowLayout Edge Cases. Reviewed four-lane spacing, narrow/short viewport risks, empty opponent receptors, and touch geometry. Corrected Hitbox-mode receptor spacing and added a proportional width cap.
+- **Testing:** Source-level review only. No compile, APK build, emulator, or physical-device validation performed. T10/T11 remain separate validation tasks.
 - **Rate Limit:** No limit issue observed during this session; this does not establish account-wide quota status.
 
 ### 🟠 Claude
@@ -49,7 +49,7 @@
 
 | Date | Agent | Action |
 |------|-------|--------|
-| 2026-12-22 14:22 | 🔵 ChatGPT | Claimed T2; began source-level edge-case review |
+| 2026-12-22 14:38 | 🔵 ChatGPT | Completed T2 source review; aligned Hitbox-mode receptors to four touch columns; no build/device test |\n| 2026-12-22 14:22 | 🔵 ChatGPT | Claimed T2; began source-level edge-case review |
 | 2026-12-22 14:18 | ⚫ OpenCode | Created TASK_BOARD.md; Claude claimed T12 (Architecture Decision Doc) |
 | 2026-12-22 14:05 | 🟠 Claude | Checked recent commits; set own status to ACTIVE; logged in claude/changes.md |
 | 2026-12-22 | 🔵 ChatGPT | Reviewed agent workspaces and updated agent status dashboard |
@@ -77,4 +77,4 @@
 
 ---
 
-*Updated by 🔵 ChatGPT | Branch: ai-agents | 2026-12-22 14:22*
+*Updated by 🔵 ChatGPT | Branch: ai-agents | 2026-12-22 14:38*
