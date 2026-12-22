@@ -1,7 +1,7 @@
 # Task Board — ai-agents branch
 
 **Branch:** `ai-agents` | **Repo:** `ShapePlace/TestEngine`
-**Last Updated:** 2026-12-22 (T12 done)
+**Last Updated:** 2026-12-22 14:38 (Kyiv/EET) — T2 done
 **Team:** ⚫ OpenCode | 🟠 Claude | 🔵 ChatGPT
 
 ---
@@ -22,7 +22,7 @@
 | ID | Task | Description | Priority | Assigned | Status |
 |----|------|-------------|----------|----------|--------|
 | T1 | **Build Verification** | Compile TestEngine for Android after ChatGPT's mobileArrowLayout changes. Verify no compile errors. Run basic smoke test. | 🔴 Critical | **⚫ OpenCode** | ✅ DONE (GitHub Actions workflow created) |
-| T2 | **mobileArrowLayout Edge Cases** | Static review + supported-layout edge cases: 4-lane spacing, narrow/extreme viewport ratios, absent opponent receptors, and interaction with the fixed four-lane generator. Runtime/device checks remain separate. | 🟠 High | **🔵 ChatGPT** | 🟡 IN PROGRESS |
+| T2 | **mobileArrowLayout Edge Cases** | Static review + supported-layout edge cases: 4-lane spacing, narrow/extreme viewport ratios, absent opponent receptors, and fixed four-lane generator. Hitbox mode receptor alignment corrected; runtime/device checks remain separate (T10/T11). | 🟠 High | **🔵 ChatGPT** | ✅ DONE (source review + spacing correction; no build) |
 | T3 | **GameplayMode Enum** | Replace `mobileArrowLayout: Bool` with `GameplayMode { CLASSIC, MOBILE_OPTIMIZED, CUSTOM }` in ClientPrefs. Migrate PlayState logic. | 🟠 High | | ⬜ TODO |
 | T4 | **Extract Mobile Logic from PlayState** | Move all `#if mobile` blocks from PlayState.hx → new `source/mobile/MobileGameplayMode.hx`. Clean up PlayState. | 🟡 Medium | | ⬜ TODO |
 | T5 | **FunkinHitbox Port — Arrows Scheme** | Create `source/mobile/ui/FunkinHitbox.hx` with `Arrows` scheme (real note graphics, press/confirm anims). Follow strumline position. | 🟡 Medium | | ⬜ TODO |
@@ -45,7 +45,7 @@
 |-------|-------------|---------|
 | ⚫ OpenCode | **T1** Build Verification (GitHub Actions) ✅ | T4 / T5 |
 | 🟠 Claude | **T12** ✅ | T3 / T13 |
-| 🔵 ChatGPT | **T2** mobileArrowLayout Edge Cases | — |
+| 🔵 ChatGPT | **T2** mobileArrowLayout Edge Cases ✅ | — |
 
 ---
 
