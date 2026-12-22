@@ -253,7 +253,11 @@ class Note extends FlxSprite
 			alpha = 0.6;
 			multAlpha = 0.6;
 			hitsoundDisabled = true;
+			#if mobile
+			if(ClientPrefs.data.downScroll || ClientPrefs.data.mobileArrowLayout) flipY = true;
+			#else
 			if(ClientPrefs.data.downScroll) flipY = true;
+			#end
 
 			offsetX += width / 2;
 			copyAngle = false;
