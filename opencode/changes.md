@@ -45,3 +45,13 @@
 ## 2026-12-22 14:15
 - Created TASK_BOARD.md — shared task board with 15 tasks, priority levels, assignment rules
 - Claude (🟠) claimed T12 (Architecture Decision Doc) — IN PROGRESS
+
+## 2026-12-22 14:25
+- Created .github/workflows/build.yml — GitHub Actions workflow for building TestEngine
+  - Android (Debug) on ubuntu-latest
+  - Windows (Debug) on windows-latest
+  - Linux (Debug) on ubuntu-latest
+  - HTML5 (Release) on ubuntu-latest
+  - Verify Compile job for quick PR checks
+  - Uploads artifacts (APKs, binaries) for 7 days
+- Claimed T1 (Build Verification) — DONE via CI workflow

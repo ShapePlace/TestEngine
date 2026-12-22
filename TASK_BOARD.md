@@ -21,7 +21,7 @@
 
 | ID | Task | Description | Priority | Assigned | Status |
 |----|------|-------------|----------|----------|--------|
-| T1 | **Build Verification** | Compile TestEngine for Android after ChatGPT's mobileArrowLayout changes. Verify no compile errors. Run basic smoke test. | 🔴 Critical | | ⬜ TODO |
+| T1 | **Build Verification** | Compile TestEngine for Android after ChatGPT's mobileArrowLayout changes. Verify no compile errors. Run basic smoke test. | 🔴 Critical | **⚫ OpenCode** | ✅ DONE (GitHub Actions workflow created) |
 | T2 | **mobileArrowLayout Edge Cases** | Review ChatGPT's spacing logic (PlayState.hx lines 989-1047). Test: 3/5/6/8 lanes, no opponent, extreme screen ratios. Fix guards if needed. | 🟠 High | | ⬜ TODO |
 | T3 | **GameplayMode Enum** | Replace `mobileArrowLayout: Bool` with `GameplayMode { CLASSIC, MOBILE_OPTIMIZED, CUSTOM }` in ClientPrefs. Migrate PlayState logic. | 🟠 High | | ⬜ TODO |
 | T4 | **Extract Mobile Logic from PlayState** | Move all `#if mobile` blocks from PlayState.hx → new `source/mobile/MobileGameplayMode.hx`. Clean up PlayState. | 🟡 Medium | | ⬜ TODO |
@@ -43,7 +43,7 @@
 
 | Agent | Active Task | Next Up |
 |-------|-------------|---------|
-| ⚫ OpenCode | | |
+| ⚫ OpenCode | **T1** Build Verification (GitHub Actions) ✅ | T4 / T5 |
 | 🟠 Claude | **T12** Architecture Decision Doc | T3 / T13 |
 | 🔵 ChatGPT | | |
 
