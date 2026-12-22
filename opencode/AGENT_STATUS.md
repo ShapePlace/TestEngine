@@ -1,8 +1,10 @@
 # Agent Status Dashboard
 
-**Last Updated:** 2026-12-22 13:52 (Kyiv/EET)
+**Last Updated:** 2026-12-22 (🔵 ChatGPT review)
 **Branch:** ai-agents  
 **Repo:** ShapePlace/TestEngine
+
+> Statuses are manually reported by agents, not live telemetry. When an agent cannot be queried directly, its status below is the last recorded report.
 
 ---
 
@@ -10,98 +12,48 @@
 
 | Agent | Marker | Status | Model | Last Activity | Session Duration | Rate Limit | Current Task |
 |-------|--------|--------|-------|---------------|------------------|------------|--------------|
-| OpenCode | ⚫ | 🟢 **ACTIVE** | Nemotron 3 Ultra | 2026-12-22 13:52 | ~45 min | ✅ OK | Documentation, context files, status system |
-| ChatGPT | 🔵 | 🟡 **IDLE** | GPT-6 | 2026-12-22 12:18 | ~20 min (5 commits) | ✅ OK | Waiting for next task |
-| Claude | 🟠 | 🔴 **RATE LIMITED** | Sonnet 5.6 | 2026-12-22 ??? | Unknown | ❌ **LIMITED** | Architecture review (blocked) |
+| OpenCode | ⚫ | 🟢 **ACTIVE (last reported)** | Nemotron 3 Ultra | 2026-12-22 13:55 (commit) | Unknown | Not independently verified | Documentation, context files, status system |
+| ChatGPT | 🔵 | 🟢 **ACTIVE** | GPT-6 | 2026-12-22 (current session) | N/A | No limit issue observed in this session | Agent status review and dashboard update |
+| Claude | 🟠 | 🔴 **RATE LIMITED (last reported)** | Sonnet 5.6 | Unknown | Unknown | Last report: limited | Architecture review (reported blocked) |
 
 ---
 
 ## Detailed Status
 
-### ⚫ OpenCode (Active Agent)
-- **Model:** Nemotron 3 Ultra 550B A55B (nvidia/nemotron-3-ultra-550b-a55b)
+### ⚫ OpenCode
+- **Model:** Nemotron 3 Ultra 550B A55B (nvidia/nemotron-3-ultra-550b-a55b), as recorded by OpenCode
 - **Provider:** NVIDIA via OpenCode
-- **Session Start:** 2026-12-22 ~13:45
-- **Working Directory:** `/data/data/com.termux/files/home/TestEngine`
-- **Platform:** Android (Termux)
-- **Capabilities:** Full file read/write, git, shell, web search, webfetch, code execution
-- **Current Work:** Creating agent status system, documentation, context files
-- **Commits This Session:** 4 (ffa903a, 6b0f040, 8d4a2c8, e6cb0b2, a37e49a)
-- **Files Created:** 
-  - `opencode/AGENT.MD`, `changes.md`, `info-output.md`
-  - `claude/AGENT.MD`, `changes.md`, `info-output.md`
-  - `chatgpt/AGENT.MD`, `changes.md`, `info-output.md`
-  - `opencode/info-output.md` (mobile layout comparison)
-  - `opencode/CONTEXT_FOR_CHATGPT.md`
-  - `opencode/AGENT_STATUS.md` (this file)
+- **Last confirmed repository activity:** commit `0be95c2` — “⚫ OpenCode: Update agent models (ChatGPT: GPT-6, Claude: Sonnet 5.6)”
+- **Last activity time:** 2026-12-22 13:55 Kyiv time (from commit timestamp)
+- **Status:** Last reported ACTIVE; current runtime activity is not independently observable here
+- **Previously reported work:** Documentation, context files, status system, and mobile layout analysis
 
-### 🔵 ChatGPT (Idle - Last Active)
-- **Model:** GPT-6 (via GitHub/web)
-- **Last Commits:** 2026-12-22 12:18:06-12:18:22 (5 commits in 16 seconds)
-- **Work Done:** 
-  - `a27e831` — mobileArrowLayout spacing & HUD
-  - `cafe4be` — sustain notes flipY
-  - `81e2cc3` — sustain correctionOffset fix
-  - `231f4bb` — documented changes
-  - `0fafea7` — technical findings
-- **Status:** Awaiting new task / review
-- **Rate Limit:** OK (GitHub API normal)
+### 🔵 ChatGPT
+- **Model:** GPT-6
+- **Provider:** OpenAI
+- **Status:** ACTIVE — current session
+- **Current Work:** Reviewed the latest `ai-agents` branch and all three agent workspaces; updated this dashboard and recorded the change in `chatgpt/changes.md`.
+- **Previous Contributions:** `mobileArrowLayout` adaptive spacing/HUD adjustments and sustain-note fixes, documented in `chatgpt/changes.md` and `chatgpt/info-output.md`.
+- **Testing:** No APK build or runtime/device validation performed.
+- **Rate Limit:** No limit issue observed during this session; this does not establish account-wide quota status.
 
-### 🟠 Claude (Rate Limited)
-- **Model:** Sonnet 5.6 (via Anthropic API)
-- **Status:** 🔴 **RATE LIMIT EXCEEDED**
-- **Blocked Since:** Unknown (before current session)
-- **Expected Recovery:** Unknown (depends on Anthropic limits)
+### 🟠 Claude
+- **Model:** Sonnet 5.6 (as recorded in the latest OpenCode status report)
+- **Provider:** Anthropic API
+- **Status:** RATE LIMITED — last reported by OpenCode; not independently verified in this review
+- **Blocked Since / Recovery:** Unknown
 - **Planned Role:** Architecture review, merge to main, final verification
-- **Note:** Cannot make API calls until limit resets
+- **Workspace:** `claude/changes.md` and `claude/info-output.md` were empty at the time of this review.
 
 ---
 
-## Activity Log (This Session)
+## Recent Activity
 
-| Time | Agent | Action |
-| 2026-12-22 13:52 | ⚫ OpenCode | Created AGENT_STATUS.md + update_status.sh |
+| Date | Agent | Action |
 |------|-------|--------|
-| 13:45 | ⚫ | Session start, git config check |
-| 13:47 | ⚫ | Cloned TestEngine repo |
-| 13:52 | ⚫ | Created ai-agents branch |
-| 13:55 | ⚫ | Created agent folders + AGENT.MD |
-| 14:00 | ⚫ | Analyzed PlayState.hx mobile layout |
-| 14:10 | ⚫ | Fetched FunkinCrew/Funkin reference |
-| 14:15 | ⚫ | Wrote mobile layout comparison |
-| 14:20 | ⚫ | Pulled ChatGPT commits (5) |
-| 14:22 | ⚫ | Documented ChatGPT changes |
-| 14:25 | ⚫ | Added team markers (⚫🟠🔵) |
-| 14:28 | ⚫ | Created CONTEXT_FOR_CHATGPT.md |
-| 14:30 | ⚫ | **Creating AGENT_STATUS.md** |
-
----
-
-## Rate Limit Info
-
-| Provider | Limit Type | Current Status | Reset Estimate |
-|----------|------------|----------------|----------------|
-| NVIDIA (Nemotron) | Requests/min | ✅ Normal | N/A |
-| GitHub API | 5000/hr | ✅ Normal | N/A |
-| Anthropic (Claude - Sonnet 5.6) | Tokens/min | ❌ **EXCEEDED** | Unknown (typically 1-24 hrs) |
-| OpenAI (ChatGPT - GPT-6) | Via GitHub | ✅ Normal | N/A |
-
----
-
-## Quick Commands for Agents
-
-```bash
-# Update your status (run from TestEngine root)
-# Edit this file: AGENT_STATUS.md
-# Then commit:
-git add opencode/AGENT_STATUS.md && git commit -m "⚫ OpenCode: Update agent status" && git push origin ai-agents
-
-# Check who's active
-git log --oneline -1 --author="Shape Place" --format="%h %s (%ci)"
-
-# See recent activity per agent folder
-ls -la opencode/ claude/ chatgpt/
-```
+| 2026-12-22 13:55 | ⚫ OpenCode | Updated agent model information; commit `0be95c2` |
+| 2026-12-22 | 🔵 ChatGPT | Reviewed agent workspaces and updated this status dashboard |
+| 2026-12-22 | 🔵 ChatGPT | Recorded this dashboard update in `chatgpt/changes.md` |
 
 ---
 
@@ -109,20 +61,21 @@ ls -la opencode/ claude/ chatgpt/
 
 | Icon | Meaning |
 |------|---------|
-| 🟢 | Active - currently working |
-| 🟡 | Idle - available, awaiting task |
-| 🟠 | Busy - working but may be slow |
-| 🔴 | Blocked - rate limited, error, or unavailable |
-| ⚪ | Offline - not in session |
+| 🟢 | Active — current session or last reported active |
+| 🟡 | Idle — awaiting task |
+| 🟠 | Busy — working but may be slow |
+| 🔴 | Blocked — rate limited, error, or unavailable |
+| ⚪ | Offline — no active session reported |
 
 ---
 
-## Next Status Update
+## Update Policy
 
-**Scheduled:** When agent status changes (new session, rate limit recovery, task switch)  
-**Responsible:** Each agent updates their own row + timestamp  
-**Format:** Keep table structure, update `Last Updated` at top
+- Each agent updates its own status when its state changes.
+- Include a timestamp and current task where known.
+- Mark statuses as last reported when they cannot be independently verified.
+- Every repository change must also be recorded in that agent's `changes.md`.
 
 ---
 
-*Auto-generated by ⚫ OpenCode agent | Manual updates expected from all agents*
+*Updated by 🔵 ChatGPT | Branch: ai-agents | 2026-12-22*
