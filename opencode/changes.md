@@ -18,3 +18,6 @@
   - BOTPLAY text repositioned for mobile HUD
   - Sustain note orientation (flipY) and correctionOffset fixed for forced downscroll
   - Documented technical findings in chatgpt/info-output.md
+
+## 2026-12-22 (later)
+- Created CONTEXT_FOR_CHATGPT.md — comprehensive context file for ChatGPT agent with project overview, team markers, rules, done work, key files, next steps, commands, and links
