@@ -22,9 +22,31 @@
 - When the viewport is narrower than a receptor's rendered width, `Math.max(0, ...)` clamps spacing to zero but cannot prevent the receptor itself (or the group) from extending beyond the viewport. Check the narrowest supported game viewport before deciding whether extra scale clamping is needed.
 - Vertical margins have fixed lower bounds (36 px for player receptors, 20 px for opponent receptors). On an unusually short game viewport, the player receptor Y calculation can become negative; verify against the actual minimum viewport sizes supported by MobileScaleMode before changing behavior.
 - The opponent group center is sampled from its original positions before resizing, then shifted left by 6% of viewport width. Verify this intentional placement across normal, middle-scroll, and narrow aspect ratios; do not alter the offset without checking expected layout.
-- `opponentStrums.length == 0` is guarded in the layout block, but the rest of the countdown path and Lua callbacks should also be checked for assumptions about opponent receptors before treating an empty group as fully supported.
+- `opponentStrums.length == 0` is guarded in the layout block. The countdown's later Lua default-position loops also iterate by actual group length, so they do not index a fixed four entries.
 - Touch controls use separate hit regions; visual receptor spacing alone does not establish that touch hit targets line up.
 
 ### Current validation status
 - Source-level inspection only. No compiler, APK build, emulator, or physical-device gameplay test has been run.
 - Next review step: inspect MobileScaleMode's supported game dimensions and TouchPad/Hitbox geometry, then decide whether the formulas need a minimal guard or whether the remaining risks are test-only.
+
+## 2026-12-22 14:35: T2 — extended static review findings
+
+### MobileScaleMode and viewport bounds
+- `source/mobile/backend/MobileScaleMode.hx` does not define an explicit minimum game width or height. With wide-screen mode enabled it delegates sizing to `BaseScaleMode`; with wide-screen mode disabled it preserves the current FlxG aspect ratio while fitting the supplied Width/Height. The inspected class alone does not establish a smallest supported viewport, so the narrow/short-screen formulas cannot be declared safe for every device from source inspection alone.
+- No new scale clamp was added: a correct minimum needs to be based on the actual supported game-size policy, not an invented device threshold.
+
+### Touch controls
+- `Hitbox` builds four full-height columns, each approximately one quarter of `FlxG.width`; SINGLE/DOUBLE modes reduce the note columns to three quarters of the height and reserve the remaining quarter for extra actions.
+- `TouchPad` loads button positions from `MobileData` JSON layouts. The JSON positions are explicit coordinates, and `createButton()` applies a fixed sprite scale of 0.243; these controls are not repositioned from the receptor group.
+- TouchPad and Hitbox map their buttons to the same NOTE_LEFT/NOTE_DOWN/NOTE_UP/NOTE_RIGHT input IDs, but that only confirms input mapping, not spatial alignment with the relocated receptors.
+- This confirms that actual touch-region alignment remains a separate device-validation item (T10), rather than a reason to change T2's receptor formulas without measurements.
+
+### Empty opponent group and script access
+- The mobile layout block checks `opponentStrums.length > 0` before averaging centers, resizing, and positioning. The subsequent default Lua X/Y publication loops over the actual group length, so an empty group is safe in those two paths.
+- `strumPlayAnim(isDad, id, time)` accesses `opponentStrums.members[id]` before its null check. An invalid Lua-supplied index is a separate bounds-validation candidate; no source evidence shows that the normal opponent-strums preference empties the group, because generation still creates four receptors and hides them with alpha.
+- No code change was justified by this static review. Keep any invalid Lua index handling as a separate targeted fix if script API validation identifies a real failure.
+
+### T2 conclusion
+- The supported four-lane layout and empty-opponent layout guards have been statically reviewed. No additional formula change is justified without a defined minimum viewport or runtime evidence.
+- T2 can be marked complete as a source-level review. Device touch alignment belongs to T10; sustain behavior checks belong to T11; compile/build and smoke checks remain in the project's later validation phase.
+- No compile, APK build, emulator, or physical-device gameplay test was run.
