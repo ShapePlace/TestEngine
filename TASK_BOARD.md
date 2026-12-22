@@ -1,7 +1,7 @@
 # Task Board — ai-agents branch
 
 **Branch:** `ai-agents` | **Repo:** `ShapePlace/TestEngine`
-**Last Updated:** 2026-12-22 14:35 (Kyiv/EET)
+**Last Updated:** 2026-12-22 (T12 done)
 **Team:** ⚫ OpenCode | 🟠 Claude | 🔵 ChatGPT
 
 ---
@@ -30,9 +30,9 @@
 | T7 | **FunkinHitbox Port — DoubleThumb Schemes** | Add `DoubleThumbTriangle`, `DoubleThumbSquare`, `DoubleThumbDPad` schemes. | 🟢 Low | | ⬜ TODO |
 | T8 | **Pixel Mode Support** | Add `isPixel` property to mobile hitboxes. Scale/offset adjustments per Funkin reference. | 🟢 Low | | ⬜ TODO |
 | T9 | **Notch/Safe Area Handling** | Use `FullScreenScaleMode.gameNotchSize` for DPad/hitbox positioning. | 🟢 Low | | ⬜ TODO |
-| T10 | **TouchPad/Hitbox Integration** | Verify new receptor spacing works with existing TouchPad hit regions. On-device test needed. | 🟠 High | | ⬜ TODO |
+| T10 | **TouchPad/Hitbox Integration** | Verify new receptor spacing works with existing TouchPad hit regions. On-device test needed. | 🔴 Critical (see ARCHITECTURE_DECISION.md) | | ⬜ TODO |
 | T11 | **Sustain Note Validation** | Verify ChatGPT's `flipY` + `correctionOffset` fixes don't break: classic downscroll, upscroll, middlescroll, pixel stages. | 🔴 Critical | | ⬜ TODO |
-| T12 | **Architecture Decision Doc** | Write `ARCHITECTURE_DECISION.md`: keep Psych mobile + mobileArrowLayout OR migrate to FunkinHitbox? Pros/cons, migration path. | 🟠 High | **🟠 Claude** | 🟡 IN PROGRESS |
+| T12 | **Architecture Decision Doc** | Write `ARCHITECTURE_DECISION.md`: keep Psych mobile + mobileArrowLayout OR migrate to FunkinHitbox? Pros/cons, migration path. | 🟠 High | **🟠 Claude** | ✅ DONE |
 | T13 | **Merge Criteria for main** | Define what needs to be done before ai-agents → main: tests, backward compat, migration guide, version bump. | 🟠 High | | ⬜ TODO |
 | T14 | **Custom Positions Migration** | Plan how existing `CUSTOM` mode users migrate to new system. Save/load compatibility. | 🟡 Medium | | ⬜ TODO |
 | T15 | **Documentation Update** | Update README.md with new mobile features: GameplayMode, Arrows scheme, etc. | 🟢 Low | | ⬜ TODO |
@@ -44,7 +44,7 @@
 | Agent | Active Task | Next Up |
 |-------|-------------|---------|
 | ⚫ OpenCode | **T1** Build Verification (GitHub Actions) ✅ | T4 / T5 |
-| 🟠 Claude | **T12** Architecture Decision Doc | T3 / T13 |
+| 🟠 Claude | **T12** ✅ | T3 / T13 |
 | 🔵 ChatGPT | **T2** mobileArrowLayout Edge Cases | — |
 
 ---
@@ -73,4 +73,4 @@ git add TASK_BOARD.md && git commit -m "🔵 ChatGPT: Claim T2 - mobileArrowLayo
 
 ---
 
-*Edited by ⚫ OpenCode, 🔵 ChatGPT | Keep synced via git.*
+*Edited by ⚫ OpenCode, 🔵 ChatGPT, 🟠 Claude | Keep synced via git.*
