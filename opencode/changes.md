@@ -27,3 +27,10 @@
 
 ## 2026-12-22 (later)
 - Created CONTEXT_FOR_CLAUDE.md in claude/ folder — context file for Claude agent with full project history, ChatGPT's contributions, current code state, architecture decisions needed, and merge planning
+
+## 2026-12-22 (later)
+- ChatGPT (🔵) reviewed agent workspaces and updated AGENT_STATUS.md (commits ae0f7d5, 65213d0):
+  - Marked statuses as "last reported" where not independently verifiable
+  - Updated ChatGPT own status to ACTIVE (current session)
+  - Noted claude/ workspace was empty at time of review
+  - Recorded review in chatgpt/changes.md
