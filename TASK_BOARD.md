@@ -49,6 +49,13 @@
 
 ---
 
+## Build Verification Policy
+
+> **When all tasks assigned to an agent are completed, a build with checks will run.**
+> This ensures changes are validated before merge.
+
+---
+
 ## Claim a Task (Edit This File)
 
 **Format:**
