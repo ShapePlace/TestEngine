@@ -9,3 +9,12 @@
 - Completed detailed comparison of TestEngine vs FunkinCrew/Funkin mobile implementations
 - Created comprehensive analysis document in opencode/info-output.md
 - Covered: control modes/schemes, Hitbox vs FunkinHitbox, mobileArrowLayout unique feature, code architecture differences, migration path, and recommendations
+
+## 2026-12-22 (later)
+- Pulled ChatGPT's commits from origin/ai-agents (commits a27e831, cafe4be, 81e2cc3, 231f4bb, 0fafea7)
+- ChatGPT improved mobileArrowLayout:
+  - Adaptive receptor spacing based on viewport width
+  - Dynamic vertical margins based on viewport height
+  - BOTPLAY text repositioned for mobile HUD
+  - Sustain note orientation (flipY) and correctionOffset fixed for forced downscroll
+  - Documented technical findings in chatgpt/info-output.md

@@ -263,3 +263,48 @@ ClientPrefs.data          ─────────►  Preferences + Save sep
 - [ ] Lua touch pads still work (or migrated)
 - [ ] Custom positions migration path for existing users
 - [ ] Performance: no frame drops on low-end devices
+
+---
+
+## ChatGPT Agent Contributions (2026-12-22)
+
+**Pulled from origin/ai-agents commits:** a27e831, cafe4be, 81e2cc3, 231f4bb, 0fafea7
+
+### Improvements to `mobileArrowLayout`:
+
+**1. Adaptive Receptor Spacing (PlayState.hx lines 989-1047):**
+- Player receptor spacing now adapts to available viewport width (`maxPlayerSpacing`)
+- Dynamic vertical margin: `playerBottomMargin = Math.max(36, Math.min(72, FlxG.height * 0.0833))`
+- Opponent receptor spacing similarly capped (`maxOpponentSpacing`)
+- Dynamic top margin: `opponentTopMargin = Math.max(20, Math.min(42, FlxG.height * 0.0486))`
+- Guards added for when opponent receptors don't exist
+
+**2. BOTPLAY Text Repositioning (PlayState.hx lines 576-581):**
+- Now accounts for `mobileArrowLayout` when positioning above time bar
+- `#if mobile` guard ensures mobile-specific positioning
+
+**3. Sustain Note Orientation Fix (Note.hx lines 256-260):**
+- `flipY = true` now triggered for both `downScroll` AND `mobileArrowLayout`
+- Since `mobileArrowLayout` forces player receptors to downscroll
+
+**4. Sustain Note Correction Offset Fix (PlayState.hx lines 1463-1467):**
+- `correctionOffset = 0` for sustain notes when `mobileArrowLayout` active
+- Removed erroneous `else` branch that broke non-pixel stages
+
+### Technical Findings (chatgpt/info-output.md):
+
+1. **Don't wholesale-port Funkin's mobile architecture** - separate design, much larger migration
+2. **Use `FlxG.width`/`FlxG.height` (game coords)**, not physical screen dimensions
+3. **Notes follow StrumNote via `followStrumNote()`** - receptor repositioning shouldn't need independent note-X system
+4. **`mobileArrowLayout` forces downscroll on player receptors** - sustain `flipY` and `correctionOffset` must account for this
+5. **TouchPad/TouchButton hit regions are separate from receptor layout** - new spacing needs on-device verification
+6. **Source-level edits only** - no compile, APK build, or gameplay validation performed
+
+### Commits Summary:
+| Commit | Message | Files |
+|--------|---------|-------|
+| a27e831 | Improve mobile arrow layout spacing and HUD positioning | PlayState.hx (+52/-16) |
+| cafe4be | Align sustain notes with mobile arrow layout downscroll | Note.hx (+4) |
+| 81e2cc3 | Preserve sustain scaling in mobile arrow layout | PlayState.hx (-1) |
+| 231f4bb | Document ChatGPT mobile layout changes | chatgpt/changes.md (+7) |
+| 0fafea7 | Record mobile layout technical findings | chatgpt/info-output.md (+10) |
