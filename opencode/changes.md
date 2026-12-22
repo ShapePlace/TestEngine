@@ -21,3 +21,6 @@
 
 ## 2026-12-22 (later)
 - Created CONTEXT_FOR_CHATGPT.md — comprehensive context file for ChatGPT agent with project overview, team markers, rules, done work, key files, next steps, commands, and links
+
+## 2026-12-22 (later)
+- Created AGENT_STATUS.md — agent status dashboard showing active/idle/blocked status, model info, session duration, rate limits, activity log, and rate limit info for all 3 agents
