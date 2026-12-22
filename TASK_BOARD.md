@@ -1,7 +1,7 @@
 # Task Board — ai-agents branch
 
 **Branch:** `ai-agents` | **Repo:** `ShapePlace/TestEngine`
-**Last Updated:** 2026-12-22 14:38 (Kyiv/EET) — T2 done
+**Last Updated:** 2026-12-22 14:45 (Kyiv/EET) — T2 ✅, T12 ✅
 **Team:** ⚫ OpenCode | 🟠 Claude | 🔵 ChatGPT
 
 ---
