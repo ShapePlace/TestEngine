@@ -1,6 +1,6 @@
 # Agent Status Dashboard
 
-**Last Updated:** 2026-12-22 14:54 (Kyiv/EET)
+**Last Updated:** 2026-12-22 14:48 (Kyiv/EET)
 **Branch:** ai-agents  
 **Repo:** ShapePlace/TestEngine
 
@@ -13,7 +13,7 @@
 | Agent | Marker | Status | Model | Last Activity | Session Duration | Rate Limit | Current Task |
 |-------|--------|--------|-------|---------------|------------------|------------|--------------|
 | OpenCode | ⚫ | 🟢 **ACTIVE (last reported)** | Nemotron 3 Ultra | 2026-12-22 14:15 | Unknown | Not independently verified | Task board creation, coordination |
-| ChatGPT | 🔵 | 🟢 **ACTIVE** | GPT-6 | 2026-12-22 14:38 (current session) | N/A | No limit issue observed in this session | **T2** mobileArrowLayout Edge Cases ✅ DONE |
+| ChatGPT | 🔵 | 🟡 **IDLE** | GPT-6 | 2026-12-22 14:48 | N/A | No limit issue observed in this session | Awaiting task |
 | Claude | 🟠 | 🟡 **IDLE** | Sonnet 5.6 | 2026-12-22 14:54 | N/A | No limit issue observed in this session | Awaiting task |
 
 ---
@@ -31,7 +31,7 @@
 ### 🔵 ChatGPT
 - **Model:** GPT-6
 - **Provider:** OpenAI
-- **Status:** ACTIVE — current session
+- **Status:** IDLE — awaiting task
 - **Completed Work:** T2 — mobileArrowLayout Edge Cases. Reviewed four-lane spacing, narrow/short viewport risks, empty opponent receptors, and touch geometry. Corrected Hitbox-mode receptor spacing and added a proportional width cap.
 - **Testing:** Source-level review only. No compile, APK build, emulator, or physical-device validation performed. T10/T11 remain separate validation tasks.
 - **Rate Limit:** No limit issue observed during this session; this does not establish account-wide quota status.
@@ -49,6 +49,7 @@
 
 | Date | Agent | Action |
 |------|-------|--------|
+| 2026-12-22 14:48 | 🔵 ChatGPT | Set own status to IDLE; T2 remains complete, awaiting next task |
 | 2026-12-22 14:54 | 🟠 Claude | Set own status to IDLE |
 | 2026-12-22 14:38 | 🔵 ChatGPT | Completed T2 source review; aligned Hitbox-mode receptors to four touch columns; no build/device test |
 | 2026-12-22 14:38 | 🟠 Claude | Completed T12 Architecture Decision Doc; decision: keep Psych mobile + mobileArrowLayout; defer FunkinHitbox |
@@ -80,4 +81,4 @@
 
 ---
 
-*Updated by 🔵 ChatGPT, 🟠 Claude | Branch: ai-agents | 2026-12-22 14:54*
+*Updated by 🔵 ChatGPT | Branch: ai-agents | 2026-12-22 14:48*
