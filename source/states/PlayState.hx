@@ -1463,7 +1463,6 @@ class PlayState extends MusicBeatState
 						#if mobile
 						if (ClientPrefs.data.mobileArrowLayout)
 							sustainNote.correctionOffset = 0;
-						else
 						#end
 						if(!PlayState.isPixelStage)
 						{
