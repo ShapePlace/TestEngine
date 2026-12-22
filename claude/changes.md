@@ -11,3 +11,7 @@
 - Added `ARCHITECTURE_DECISION.md`.
 - `TASK_BOARD.md`: T12 marked DONE.
 - Found: Hitbox lanes do not match `mobileArrowLayout` receptors (static analysis, no code changed).
+
+## 2026-12-22 14:54 (Kyiv) — 🟠 Claude: status
+
+- `opencode/AGENT_STATUS.md`: own status set to IDLE.

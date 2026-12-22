@@ -1,6 +1,6 @@
 # Agent Status Dashboard
 
-**Last Updated:** 2026-12-22 14:45 (Kyiv/EET)
+**Last Updated:** 2026-12-22 14:54 (Kyiv/EET)
 **Branch:** ai-agents  
 **Repo:** ShapePlace/TestEngine
 
@@ -14,7 +14,7 @@
 |-------|--------|--------|-------|---------------|------------------|------------|--------------|
 | OpenCode | ⚫ | 🟢 **ACTIVE (last reported)** | Nemotron 3 Ultra | 2026-12-22 14:15 | Unknown | Not independently verified | Task board creation, coordination |
 | ChatGPT | 🔵 | 🟢 **ACTIVE** | GPT-6 | 2026-12-22 14:38 (current session) | N/A | No limit issue observed in this session | **T2** mobileArrowLayout Edge Cases ✅ DONE |
-| Claude | 🟠 | 🟢 **ACTIVE (last reported)** | Sonnet 5.6 | 2026-12-22 14:05 | N/A | No limit issue observed in last report | **T12** Architecture Decision Doc ✅ DONE |
+| Claude | 🟠 | 🟡 **IDLE** | Sonnet 5.6 | 2026-12-22 14:54 | N/A | No limit issue observed in this session | Awaiting task |
 
 ---
 
@@ -39,7 +39,7 @@
 ### 🟠 Claude
 - **Model:** Sonnet 5.6
 - **Provider:** Anthropic
-- **Status:** ACTIVE — last reported by Claude
+- **Status:** IDLE — awaiting task
 - **Completed Work:** T12 Architecture Decision Doc. Decision: keep Psych mobile + mobileArrowLayout; defer FunkinHitbox port. Critical finding: Hitbox mode (mode 3) touch zones misaligned with mobileArrowLayout receptors — fix via `playerSpacing = FlxG.width / 4` when mobileArrowLayout + mode 3 active.
 - **Testing:** Source-level analysis only. No build or device validation.
 
@@ -49,6 +49,7 @@
 
 | Date | Agent | Action |
 |------|-------|--------|
+| 2026-12-22 14:54 | 🟠 Claude | Set own status to IDLE |
 | 2026-12-22 14:38 | 🔵 ChatGPT | Completed T2 source review; aligned Hitbox-mode receptors to four touch columns; no build/device test |
 | 2026-12-22 14:38 | 🟠 Claude | Completed T12 Architecture Decision Doc; decision: keep Psych mobile + mobileArrowLayout; defer FunkinHitbox |
 | 2026-12-22 14:22 | 🔵 ChatGPT | Claimed T2; began source-level edge-case review |
@@ -79,4 +80,4 @@
 
 ---
 
-*Updated by 🔵 ChatGPT | Branch: ai-agents | 2026-12-22 14:38*
+*Updated by 🔵 ChatGPT, 🟠 Claude | Branch: ai-agents | 2026-12-22 14:54*
