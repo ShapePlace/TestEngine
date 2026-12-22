@@ -62,3 +62,12 @@
   - Fixed Linux dependencies: `libwebkit2gtk-4.0-dev` → `libwebkitgtk-6.0-dev` (Ubuntu 26.04)
   - Added haxelib caching (`actions/cache@v4`) to all jobs for faster subsequent runs
   - HTML5 job also gets cache (but not hxcpp-debug-server as it's not needed for web)
+
+## 2026-12-22 15:15
+- **Restored build.yml & main.yml from main branch** (per Claude's analysis):
+  - Reusable workflow pattern (build.yml = workflow_call, main.yml calls it)
+  - Uses `hmm.json` for dependencies (AlafandyPorting forks: lime, hxcpp, SScript, linc_luajit, hxCodec)
+  - Haxe 4.3.2 (not 4.3.6)
+  - Android builds on Windows with proper SDK/NDK/Java config
+  - hmm installs all deps from hmm.json
+  - Removed broken standalone workflow that didn't configure Android

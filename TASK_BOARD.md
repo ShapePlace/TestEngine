@@ -21,7 +21,7 @@
 
 | ID | Task | Description | Priority | Assigned | Status |
 |----|------|-------------|----------|----------|--------|
-| T1 | **Build Verification** | Compile TestEngine for Android after ChatGPT's mobileArrowLayout changes. Verify no compile errors. Run basic smoke test. | 🔴 Critical | **⚫ OpenCode** | ✅ DONE (GitHub Actions workflow created) |
+| T1 | **Build Verification** | Compile TestEngine for Android after ChatGPT's mobileArrowLayout changes. Verify no compile errors. Run basic smoke test. | 🔴 Critical | **⚫ OpenCode** | ✅ DONE (Restored main's workflow: reusable build.yml + main.yml with hmm.json, Haxe 4.3.2, Android on Windows) |
 | T2 | **mobileArrowLayout Edge Cases** | Static review + supported-layout edge cases: 4-lane spacing, narrow/extreme viewport ratios, absent opponent receptors, and fixed four-lane generator. Hitbox mode receptor alignment corrected; runtime/device checks remain separate (T10/T11). | 🟠 High | **🔵 ChatGPT** | ✅ DONE (source review + spacing correction; no build) |
 | T3 | **GameplayMode Enum** | Replace `mobileArrowLayout: Bool` with `GameplayMode { CLASSIC, MOBILE_OPTIMIZED, CUSTOM }` in ClientPrefs. Migrate PlayState logic. | 🟠 High | | ⬜ TODO |
 | T4 | **Extract Mobile Logic from PlayState** | Move all `#if mobile` blocks from PlayState.hx → new `source/mobile/MobileGameplayMode.hx`. Clean up PlayState. | 🟡 Medium | | ⬜ TODO |
