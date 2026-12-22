@@ -573,7 +573,11 @@ class PlayState extends MusicBeatState
 		botplayTxt.borderSize = 1.25;
 		botplayTxt.visible = cpuControlled;
 		uiGroup.add(botplayTxt);
+		#if mobile
+		if(ClientPrefs.data.downScroll || ClientPrefs.data.mobileArrowLayout)
+		#else
 		if(ClientPrefs.data.downScroll)
+		#end
 			botplayTxt.y = timeBar.y - 78;
 
 		uiGroup.cameras = [camHUD];
@@ -985,30 +989,57 @@ class PlayState extends MusicBeatState
 			if (ClientPrefs.data.mobileArrowLayout)
 			{
 				var playerSpacing:Float = Note.swagWidth * 1.55;
+				var playerBottomMargin:Float = Math.max(36, Math.min(72, FlxG.height * 0.0833));
+
+				for (strum in playerStrums)
+				{
+					strum.setGraphicSize(Std.int(strum.width * 1.1));
+					strum.updateHitbox();
+				}
+
+				if (playerStrums.length > 1)
+				{
+					var playerWidth:Float = playerStrums.members[0].width;
+					var maxPlayerSpacing:Float = Math.max(0, (FlxG.width * 0.92 - playerWidth) / (playerStrums.length - 1));
+					playerSpacing = Math.min(playerSpacing, maxPlayerSpacing);
+				}
 
 				for (i in 0...playerStrums.length)
 				{
 					var strum = playerStrums.members[i];
-					strum.setGraphicSize(Std.int(strum.width * 1.1));
-					strum.updateHitbox();
-					strum.x = FlxG.width * 0.5 + (i - 1.5) * playerSpacing - strum.width * 0.5;
-					strum.y = FlxG.height - strum.height - 60;
+					strum.x = FlxG.width * 0.5 + (i - (playerStrums.length - 1) * 0.5) * playerSpacing - strum.width * 0.5;
+					strum.y = FlxG.height - strum.height - playerBottomMargin;
 					strum.downScroll = true;
 				}
 
-				var opponentCenterX:Float = 0;
-				for (strum in opponentStrums)
-					opponentCenterX += strum.x + strum.width * 0.5;
-				opponentCenterX /= opponentStrums.length;
-
-				var opponentSpacing:Float = Note.swagWidth * 0.4;
-				for (i in 0...opponentStrums.length)
+				if (opponentStrums.length > 0)
 				{
-					var strum = opponentStrums.members[i];
-					strum.setGraphicSize(Std.int(strum.width * 0.4));
-					strum.updateHitbox();
-					strum.x = opponentCenterX - FlxG.width * 0.06 + (i - 1.5) * opponentSpacing - strum.width * 0.5;
-					strum.y = 35;
+					var opponentCenterX:Float = 0;
+					for (strum in opponentStrums)
+						opponentCenterX += strum.x + strum.width * 0.5;
+					opponentCenterX /= opponentStrums.length;
+
+					var opponentSpacing:Float = Note.swagWidth * 0.4;
+					for (strum in opponentStrums)
+					{
+						strum.setGraphicSize(Std.int(strum.width * 0.4));
+						strum.updateHitbox();
+					}
+
+					if (opponentStrums.length > 1)
+					{
+						var opponentWidth:Float = opponentStrums.members[0].width;
+						var maxOpponentSpacing:Float = Math.max(0, (FlxG.width * 0.70 - opponentWidth) / (opponentStrums.length - 1));
+						opponentSpacing = Math.min(opponentSpacing, maxOpponentSpacing);
+					}
+
+					var opponentTopMargin:Float = Math.max(20, Math.min(42, FlxG.height * 0.0486));
+					for (i in 0...opponentStrums.length)
+					{
+						var strum = opponentStrums.members[i];
+						strum.x = opponentCenterX - FlxG.width * 0.06 + (i - (opponentStrums.length - 1) * 0.5) * opponentSpacing - strum.width * 0.5;
+						strum.y = opponentTopMargin;
+					}
 				}
 			}
 			#end
@@ -1429,6 +1460,11 @@ class PlayState extends MusicBeatState
 						swagNote.tail.push(sustainNote);
 
 						sustainNote.correctionOffset = swagNote.height / 2;
+						#if mobile
+						if (ClientPrefs.data.mobileArrowLayout)
+							sustainNote.correctionOffset = 0;
+						else
+						#end
 						if(!PlayState.isPixelStage)
 						{
 							if(oldNote.isSustainNote)
