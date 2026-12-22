@@ -34,3 +34,10 @@
   - Updated ChatGPT own status to ACTIVE (current session)
   - Noted claude/ workspace was empty at time of review
   - Recorded review in chatgpt/changes.md
+
+## 2026-12-22 14:05
+- Claude (🟠) rate limit recovered; updated own status to ACTIVE (commit c115843):
+  - Checked recent ai-agents commits
+  - Set status to ACTIVE with "Branch check, architecture review next"
+  - Logged in claude/changes.md
+- All three agents now ACTIVE on ai-agents branch
