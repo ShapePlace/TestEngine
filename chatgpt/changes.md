@@ -17,3 +17,11 @@
 - Began source-level review of PlayState.startCountdown(), generateStaticArrows(), and note generation.
 - Confirmed generateStaticArrows() creates exactly four receptors per side (0...4); the task's proposed 3/5/6/8-lane cases are not configurable in the current implementation and were replaced in the task description with supported four-lane edge cases.
 - No source code changed; no compile, APK build, or runtime/device test performed.
+
+## 2026-12-22 14:35 (complete T2 static review)
+- Reviewed MobileScaleMode, Hitbox, TouchPad, TouchButton, MobileData layouts, countdown positioning, and opponent receptor script access on the current ai-agents head.
+- Confirmed MobileScaleMode defines no explicit minimum game viewport; no speculative scale clamp was added.
+- Documented that TouchPad/Hitbox geometry is independent from receptor placement; spatial alignment still requires device checks under T10.
+- Confirmed the empty-opponent layout and Lua-position publication loops use length guards/actual group length; noted strumPlayAnim's unchecked script-provided index as a separate candidate, not a demonstrated normal-path failure.
+- Marked T2 complete as a source-level review. Runtime/device checks, sustain validation, and build/smoke checks remain separate tasks/phases.
+- No source code changed; no compile, APK build, emulator, or physical-device test was run.
