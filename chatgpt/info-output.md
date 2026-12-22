@@ -50,3 +50,25 @@
 - The supported four-lane layout and empty-opponent layout guards have been statically reviewed. No additional formula change is justified without a defined minimum viewport or runtime evidence.
 - T2 can be marked complete as a source-level review. Device touch alignment belongs to T10; sustain behavior checks belong to T11; compile/build and smoke checks remain in the project's later validation phase.
 - No compile, APK build, emulator, or physical-device gameplay test was run.
+
+
+## 2026-12-22 14:38: T2 — Hitbox lane-alignment correction
+
+The earlier 14:35 conclusion that no formula change was justified is superseded by the additional cross-review against `ARCHITECTURE_DECISION.md` from 🟠 Claude.
+
+### Confirmed mismatch
+- `MobileControls.initControler()` maps `MobileData.mode == 3` to `Hitbox`; `MobileData.mode` defaults to 3 when no saved mode exists.
+- `Hitbox` creates four equal-width input columns using `FlxG.width / 4`.
+- The prior `mobileArrowLayout` spacing (`Note.swagWidth * 1.55`) centered receptors near the middle of the screen, not at the centers of those input columns. For a 1280-wide game viewport, the prior centers were approximately 380, 553, 727, 900 while Hitbox column centers are 160, 480, 800, 1120.
+- This is a real source-level input/visual alignment mismatch for Hitbox mode, not merely an on-device uncertainty.
+
+### Implemented correction
+- In `PlayState.startCountdown()`, detect Hitbox mode using `mobile.backend.MobileData.mode == 3`.
+- In Hitbox mode, set player receptor spacing to `FlxG.width / 4`, which places the four receptor centers at the centers of the four touch columns.
+- To preserve the existing 92% group-width budget without compressing the lane spacing, cap each enlarged player receptor's width at 17% of `FlxG.width` in Hitbox mode. The four-lane group width is then at most `0.75 * FlxG.width + 0.17 * FlxG.width = 0.92 * FlxG.width`.
+- Other mobile control modes (RIGHT_FULL, LEFT_FULL, CUSTOM) retain the previous receptor spacing; their TouchPad coordinates require separate validation.
+
+### Remaining validation
+- This is a source-level geometry correction only. It has not been compiled or tested on a device.
+- T10 remains necessary to verify touch interaction on the actual Android target and across the TouchPad modes.
+- The minimum viewport policy remains unspecified by `MobileScaleMode`; the proportional Hitbox receptor-width cap avoids the identified horizontal overflow within the 92% layout budget, but vertical placement still needs runtime validation on short viewports.
