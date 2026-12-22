@@ -25,3 +25,11 @@
 - Confirmed the empty-opponent layout and Lua-position publication loops use length guards/actual group length; noted strumPlayAnim's unchecked script-provided index as a separate candidate, not a demonstrated normal-path failure.
 - Marked T2 complete as a source-level review. Runtime/device checks, sustain validation, and build/smoke checks remain separate tasks/phases.
 - No source code changed; no compile, APK build, emulator, or physical-device test was run.
+
+
+## 2026-12-22 14:38 (T2 Hitbox alignment correction)
+- Cross-checked the T2 layout against 🟠 Claude's ARCHITECTURE_DECISION.md and confirmed the default Hitbox mode's four touch columns did not align with the prior centered receptor spacing.
+- Updated PlayState.startCountdown(): Hitbox mode now uses FlxG.width / 4 player receptor spacing, placing receptors at the centers of the four touch columns.
+- Added a proportional receptor-width cap (17% of viewport width) for Hitbox mode so the four-lane group remains within the existing 92% width budget without compressing lane spacing.
+- Other TouchPad control modes retain their prior spacing; T10 device validation remains necessary.
+- T2 source-level review and correction are complete. No compile, APK build, emulator, or physical-device test was run.
