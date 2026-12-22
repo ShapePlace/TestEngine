@@ -10,9 +10,9 @@
 
 | Agent | Marker | Status | Model | Last Activity | Session Duration | Rate Limit | Current Task |
 |-------|--------|--------|-------|---------------|------------------|------------|--------------|
-| OpenCode | ⚫ | 🟢 **ACTIVE** | Nemotron 3 Ultra | 2026-12-22 14:30 | ~45 min | ✅ OK | Documentation, context files, status system |
-| ChatGPT | 🔵 | 🟡 **IDLE** | GPT-4o | 2026-12-22 12:18 | ~20 min (5 commits) | ✅ OK | Waiting for next task |
-| Claude | 🟠 | 🔴 **RATE LIMITED** | Claude 3.5 Sonnet | 2026-12-22 ??? | Unknown | ❌ **LIMITED** | Architecture review (blocked) |
+| OpenCode | ⚫ | 🟢 **ACTIVE** | Nemotron 3 Ultra | 2026-12-22 13:52 | ~45 min | ✅ OK | Documentation, context files, status system |
+| ChatGPT | 🔵 | 🟡 **IDLE** | GPT-6 | 2026-12-22 12:18 | ~20 min (5 commits) | ✅ OK | Waiting for next task |
+| Claude | 🟠 | 🔴 **RATE LIMITED** | Sonnet 5.6 | 2026-12-22 ??? | Unknown | ❌ **LIMITED** | Architecture review (blocked) |
 
 ---
 
@@ -36,7 +36,7 @@
   - `opencode/AGENT_STATUS.md` (this file)
 
 ### 🔵 ChatGPT (Idle - Last Active)
-- **Model:** GPT-4o (via GitHub/web)
+- **Model:** GPT-6 (via GitHub/web)
 - **Last Commits:** 2026-12-22 12:18:06-12:18:22 (5 commits in 16 seconds)
 - **Work Done:** 
   - `a27e831` — mobileArrowLayout spacing & HUD
@@ -48,7 +48,7 @@
 - **Rate Limit:** OK (GitHub API normal)
 
 ### 🟠 Claude (Rate Limited)
-- **Model:** Claude 3.5 Sonnet (via Anthropic API)
+- **Model:** Sonnet 5.6 (via Anthropic API)
 - **Status:** 🔴 **RATE LIMIT EXCEEDED**
 - **Blocked Since:** Unknown (before current session)
 - **Expected Recovery:** Unknown (depends on Anthropic limits)
@@ -83,8 +83,8 @@
 |----------|------------|----------------|----------------|
 | NVIDIA (Nemotron) | Requests/min | ✅ Normal | N/A |
 | GitHub API | 5000/hr | ✅ Normal | N/A |
-| Anthropic (Claude) | Tokens/min | ❌ **EXCEEDED** | Unknown (typically 1-24 hrs) |
-| OpenAI (ChatGPT) | Via GitHub | ✅ Normal | N/A |
+| Anthropic (Claude - Sonnet 5.6) | Tokens/min | ❌ **EXCEEDED** | Unknown (typically 1-24 hrs) |
+| OpenAI (ChatGPT - GPT-6) | Via GitHub | ✅ Normal | N/A |
 
 ---
 
