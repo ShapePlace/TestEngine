@@ -41,3 +41,7 @@
   - Set status to ACTIVE with "Branch check, architecture review next"
   - Logged in claude/changes.md
 - All three agents now ACTIVE on ai-agents branch
+
+## 2026-12-22 14:15
+- Created TASK_BOARD.md — shared task board with 15 tasks, priority levels, assignment rules
+- Claude (🟠) claimed T12 (Architecture Decision Doc) — IN PROGRESS
