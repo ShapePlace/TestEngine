@@ -55,3 +55,10 @@
   - Verify Compile job for quick PR checks
   - Uploads artifacts (APKs, binaries) for 7 days
 - Claimed T1 (Build Verification) — DONE via CI workflow
+
+## 2026-12-22 15:00
+- Fixed GitHub Actions workflow (.github/workflows/build.yml):
+  - Added `hxcpp-debug-server` to all platform build jobs (Android, Windows, Linux, verify-compile)
+  - Fixed Linux dependencies: `libwebkit2gtk-4.0-dev` → `libwebkitgtk-6.0-dev` (Ubuntu 26.04)
+  - Added haxelib caching (`actions/cache@v4`) to all jobs for faster subsequent runs
+  - HTML5 job also gets cache (but not hxcpp-debug-server as it's not needed for web)
