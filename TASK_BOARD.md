@@ -43,7 +43,7 @@
 
 | Agent | Active Task | Next Up |
 |-------|-------------|---------|
-| ⚫ OpenCode | **T1** Build Verification (GitHub Actions) ✅ | T4 / T5 |
+| ⚫ OpenCode | **T1** Build running (Main workflow) ⏳ | T4 / T5 |
 | 🟠 Claude | **T12** ✅ | T3 / T13 |
 | 🔵 ChatGPT | **T2** mobileArrowLayout Edge Cases ✅ | — |
 
