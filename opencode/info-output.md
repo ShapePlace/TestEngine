@@ -1,10 +1,20 @@
 # PlayState.hx Mobile Layout Comparison: TestEngine vs FunkinCrew/Funkin
 
-**Analyzed by:** opencode agent  
+**Analyzed by:** opencode agent (⚫)  
 **Date:** 2026-12-22  
 **Branch:** ai-agents  
 **TestEngine Path:** `source/states/PlayState.hx` (Psych Engine v0.7.3h based)  
 **Funkin Path:** `source/funkin/play/PlayState.hx` (Modern rewrite)
+
+---
+
+## AI Agent Team (ai-agents branch)
+
+| Marker | Agent | Status | Role |
+|--------|-------|--------|------|
+| ⚫ | **OpenCode** | Active | Implementation, refactoring, build verification |
+| 🟠 | **Claude** | Rate limited | Architecture review, merge to main, final verification |
+| 🔵 | **ChatGPT** | Active (committed) | Architecture decisions, mobileArrowLayout fixes, code review |
 
 ---
 
