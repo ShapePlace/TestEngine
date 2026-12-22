@@ -989,13 +989,21 @@ class PlayState extends MusicBeatState
 			if (ClientPrefs.data.mobileArrowLayout)
 			{
 				// Hitbox uses four equal-width touch columns, so center each receptor in its matching column.
-				var playerSpacing:Float = (mobile.backend.MobileData.mode == 3) ? FlxG.width / 4 : Note.swagWidth * 1.55;
+				var hitboxMode:Bool = mobile.backend.MobileData.mode == 3;
+				var playerSpacing:Float = hitboxMode ? FlxG.width / 4 : Note.swagWidth * 1.55;
 				var playerBottomMargin:Float = Math.max(36, Math.min(72, FlxG.height * 0.0833));
 
 				for (strum in playerStrums)
 				{
 					strum.setGraphicSize(Std.int(strum.width * 1.1));
 					strum.updateHitbox();
+
+					// Keep the four-column group inside the same 92% width budget without compressing lane spacing.
+					if (hitboxMode && strum.width > FlxG.width * 0.17)
+					{
+						strum.setGraphicSize(Std.int(Math.max(1, FlxG.width * 0.17)));
+						strum.updateHitbox();
+					}
 				}
 
 				if (playerStrums.length > 1)
