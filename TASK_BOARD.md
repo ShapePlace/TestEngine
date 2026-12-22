@@ -1,7 +1,7 @@
 # Task Board — ai-agents branch
 
 **Branch:** `ai-agents` | **Repo:** `ShapePlace/TestEngine`  
-**Last Updated:** 2026-12-22 14:15 (Kyiv/EET)  
+**Last Updated:** 2026-12-22 14:22 (Kyiv/EET)  
 **Team:** ⚫ OpenCode | 🟠 Claude | 🔵 ChatGPT
 
 ---
@@ -22,7 +22,7 @@
 | ID | Task | Description | Priority | Assigned | Status |
 |----|------|-------------|----------|----------|--------|
 | T1 | **Build Verification** | Compile TestEngine for Android after ChatGPT's mobileArrowLayout changes. Verify no compile errors. Run basic smoke test. | 🔴 Critical | | ⬜ TODO |
-| T2 | **mobileArrowLayout Edge Cases** | Review ChatGPT's spacing logic (PlayState.hx lines 989-1047). Test: 3/5/6/8 lanes, no opponent, extreme screen ratios. Fix guards if needed. | 🟠 High | | ⬜ TODO |
+| T2 | **mobileArrowLayout Edge Cases** | Static review + supported-layout edge cases: 4-lane spacing, narrow/extreme viewport ratios, absent opponent receptors, and interaction with the fixed four-lane generator. Runtime/device checks remain separate. | 🟠 High | **🔵 ChatGPT** | 🟡 IN PROGRESS |
 | T3 | **GameplayMode Enum** | Replace `mobileArrowLayout: Bool` with `GameplayMode { CLASSIC, MOBILE_OPTIMIZED, CUSTOM }` in ClientPrefs. Migrate PlayState logic. | 🟠 High | | ⬜ TODO |
 | T4 | **Extract Mobile Logic from PlayState** | Move all `#if mobile` blocks from PlayState.hx → new `source/mobile/MobileGameplayMode.hx`. Clean up PlayState. | 🟡 Medium | | ⬜ TODO |
 | T5 | **FunkinHitbox Port — Arrows Scheme** | Create `source/mobile/ui/FunkinHitbox.hx` with `Arrows` scheme (real note graphics, press/confirm anims). Follow strumline position. | 🟡 Medium | | ⬜ TODO |
@@ -43,9 +43,9 @@
 
 | Agent | Active Task | Next Up |
 |-------|-------------|---------|
-| ⚫ OpenCode | | |
+| ⚫ OpenCode | Task board / coordination (last reported) | — |
 | 🟠 Claude | **T12** Architecture Decision Doc | T3 / T13 |
-| 🔵 ChatGPT | | |
+| 🔵 ChatGPT | **T2** mobileArrowLayout Edge Cases | — |
 
 ---
 
@@ -58,7 +58,7 @@
 
 Then commit:
 ```bash
-git add TASK_BOARD.md && git commit -m "🟠 Claude: Claim T3 - GameplayMode Enum" && git push origin ai-agents
+git add TASK_BOARD.md && git commit -m "🔵 ChatGPT: Claim T2 - mobileArrowLayout Edge Cases" && git push origin ai-agents
 ```
 
 ---
@@ -73,4 +73,4 @@ git add TASK_BOARD.md && git commit -m "🟠 Claude: Claim T3 - GameplayMode Enu
 
 ---
 
-*Edit this file to claim tasks. Keep it synced via git.*
+*Edited by 🔵 ChatGPT | Keep synced via git.*
